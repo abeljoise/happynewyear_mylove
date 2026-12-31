@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dusty-pink: #dfa6b8;
+  --blush: #f6dce5;
+  --burgundy: #642b45;
+  --midnight: #21172c;
+  --cream: #fff7ed;
+  --lavender: #c8b8e8;
+  --gold: #e8c995;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #21172c;
+  color: #fff7ed;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Vintage paper subtle grain texture using pure CSS */
+.paper-texture {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(rgba(100, 43, 69, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(232, 201, 149, 0.09) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 247, 237, 0.96) 0%, rgba(246, 220, 229, 0.35) 100%);
+  background-size: 26px 26px, 34px 34px, 100% 100%;
+  background-position: 0 0, 14px 14px, 0 0;
+}
+
+.scrapbook-surface {
+  background-color: #fbf2e8;
+  background-image:
+    radial-gradient(rgba(100, 43, 69, 0.06) 0.75px, transparent 0.75px),
+    linear-gradient(to bottom right, rgba(246, 220, 229, 0.35), rgba(200, 184, 232, 0.16), rgba(255, 247, 237, 0.85));
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Lined notebook paper for bucket list & letter */
+.lined-paper {
+  background-color: #fff9f2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(223, 166, 184, 0.24) 36px
+  );
+}
+
+/* Dreamy night sky gradient */
+.night-sky {
+  background: radial-gradient(ellipse at 20% 10%, rgba(200, 184, 232, 0.18), transparent 45%),
+    radial-gradient(ellipse at 85% 20%, rgba(223, 166, 184, 0.14), transparent 42%),
+    radial-gradient(ellipse at 50% 85%, rgba(100, 43, 69, 0.38), transparent 55%),
+    linear-gradient(180deg, #150e1e 0%, #21172c 50%, #2b1a33 100%);
+}
+
+/* Decorative masking tape */
+.washi-tape {
+  position: relative;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(33, 23, 44, 0.14);
+}
+
+.washi-tape::before,
+.washi-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.28) 3px,
+    rgba(255, 255, 255, 0.28) 6px
+  );
+}
+.washi-tape::before {
+  left: 0;
+}
+.washi-tape::after {
+  right: 0;
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: rgba(223, 166, 184, 0.45);
+  color: #21172c;
+}
+
+/* Soft focus outline for accessibility */
+:focus-visible {
+  outline: 2px solid #e8c995;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shimmering gold text */
+.text-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e8c995 0%,
+    #fff7ed 45%,
+    #dfa6b8 65%,
+    #e8c995 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
